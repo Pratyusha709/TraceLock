@@ -1,10 +1,11 @@
 # TraceLock
-TraceLock is a Web Bluetooth dashboard for an ESP32 forensic evidence box. It verifies HMAC hash-chained sensor events, monitors tampering and device heartbeats, tracks browser-assisted location, and records custody handovers.
+TraceLock is a smart device to be kept in the forensic evidence box so that it detects tampering, movement, and changes in orientation. An ESP32 sends sensor events over Bluetooth to a dashboard, which verifies the event hash chain, displays live telemetry and location, and records custody handovers. The goal is to help preserve a clear record of an evidence’s condition and custody during transport.
+
 
 ## TraceLock Evidence Dashboard
 TraceLock is a browser dashboard for an ESP32-based, tamper-evident forensic evidence box. It receives sensor events over Bluetooth Low Energy (BLE), verifies HMAC-SHA256 signatures and hash-chain links, displays telemetry and browser-assisted location, and records custody handovers in the current browser session.
 
-**Demo notice:** This is a prototype dashboard, not a validated forensic product or a complete evidence-management system. The HMAC secret is included in browser code, and custody handovers and event records are not saved to a secure server or durable audit log. Do not use this dashboard as the sole evidentiary record.
+
 
 ## Features
 
