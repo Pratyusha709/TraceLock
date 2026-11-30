@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -9,87 +10,1814 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
-    :root{color-scheme:dark;--bg:#0b1220;--panel:#111c2d;--panel2:#152238;--line:#26364b;--text:#e8eef6;--muted:#8ea1b8;--teal:#42d6bd;--blue:#6ba8ff;--amber:#f2b95d;--red:#fb7185;--green:#62d8a6;--radius:15px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-    :root[data-theme="light"]{color-scheme:light;--bg:#f2f6fa;--line:#d8e1eb;--text:#182638;--muted:#61748a;--teal:#087f75;--blue:#2563eb;--amber:#a66408;--red:#c43550;--green:#168553}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#173254 0,transparent 36%),var(--bg);color:var(--text);min-height:100vh}button,input,select{font:inherit}button{border:1px solid transparent;border-radius:9px;padding:10px 14px;font-weight:650;color:#06151a;background:var(--teal);cursor:pointer;transition:.15s}button:hover{filter:brightness(1.08);transform:translateY(-1px)}button:disabled{opacity:.5;cursor:not-allowed;transform:none}.secondary{background:#1b2a40;color:var(--text);border-color:var(--line)}.quiet{background:transparent;color:var(--muted);border-color:var(--line)}.danger-btn{background:#542333;color:#ffdce2;border-color:#774052}.shell{max-width:1440px;margin:auto;padding:25px clamp(16px,3vw,42px) 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-bottom:22px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:13px}.brand-mark{width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#56e0c4,#168e9c);display:grid;place-items:center;color:#062128;font-size:22px;font-weight:900}.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-weight:750}.brand h1{font-size:19px;margin:3px 0 0;letter-spacing:-.02em}.top-right{display:flex;align-items:center;gap:12px}.connection{display:flex;align-items:center;gap:9px;padding:9px 12px;background:#101c2c;border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:13px}.dot{width:8px;height:8px;background:#73849a;border-radius:50%;box-shadow:0 0 0 4px #73849a22}.dot.online{background:var(--green);box-shadow:0 0 0 4px #62d8a622}.dot.lost{background:var(--red);box-shadow:0 0 0 4px #fb718522}.tabs{display:flex;gap:7px;margin:22px 0}.tab{background:transparent;color:var(--muted);border-color:transparent}.tab.active{background:#19283b;color:var(--text);border-color:#30435b}.view[hidden]{display:none!important}.hero{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:19px 22px;border:1px solid #294057;background:linear-gradient(100deg,#12273a,#122033);border-radius:var(--radius);margin-bottom:17px}.hero-label{font-size:12px;color:var(--muted);margin-bottom:8px}.hero-status{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:720}.status-icon{width:35px;height:35px;border-radius:11px;display:grid;place-items:center;background:#173e3d;color:var(--green)}.status-icon.warn{background:#48391e;color:var(--amber)}.status-icon.bad{background:#492331;color:var(--red)}.hero-meta{display:flex;gap:28px;color:var(--muted);font-size:12px}.hero-meta strong{display:block;color:var(--text);font-size:14px;margin-top:5px}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}.card{background:linear-gradient(150deg,#121f31,#101a2a);border:1px solid var(--line);border-radius:var(--radius);padding:19px;min-width:0}.span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-5{grid-column:span 5}.span-7{grid-column:span 7}.span-8{grid-column:span 8}.span-12{grid-column:span 12}.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:17px}.card h2{font-size:14px;margin:0;letter-spacing:.01em}.card-sub{font-size:12px;color:var(--muted);margin-top:5px}.tag{font-size:10px;letter-spacing:.09em;text-transform:uppercase;border:1px solid var(--line);border-radius:99px;color:var(--muted);padding:5px 8px;white-space:nowrap}.metric{font-size:28px;font-weight:720;letter-spacing:-.04em}.metric small{font-size:13px;color:var(--muted);font-weight:500;letter-spacing:0}.muted{color:var(--muted)}.integrity{display:flex;align-items:center;gap:11px}.integrity-icon{width:34px;height:34px;border-radius:10px;background:#16382f;color:var(--green);display:grid;place-items:center}.integrity strong{font-size:13px}.integrity p{font-size:11px;color:var(--muted);margin:4px 0 0}.kv{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:16px}.kv div{font-size:11px;color:var(--muted)}.kv strong{display:block;color:var(--text);font-size:12px;margin-top:5px;font-weight:600;overflow-wrap:anywhere}.case-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;font-size:11px;color:var(--muted);margin:0 0 6px}.field input,.field select{width:100%;min-width:0;background:#0c1726;border:1px solid #2b3b50;border-radius:8px;color:var(--text);padding:10px 11px;outline:none}.field input:focus,.field select:focus{border-color:var(--teal)}.field.full{grid-column:1/-1}.field input[readonly]{color:#a9bad0}.card-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.card-actions button{font-size:12px;padding:9px 11px}.sensor-list{display:grid;gap:12px}.sensor{display:flex;align-items:center;justify-content:space-between;font-size:12px}.sensor span:first-child{color:var(--muted)}.sensor strong{font-variant-numeric:tabular-nums}.sensor small{color:var(--muted);margin-left:4px}.bar{height:4px;background:#26384c;border-radius:99px;margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--teal);border-radius:99px;transition:width .3s}.chain-value{font:11px ui-monospace,SFMono-Regular,Consolas,monospace;color:#aabbd0;overflow-wrap:anywhere;margin-top:11px}.custody-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.custodian{border:1px solid var(--line);padding:13px;border-radius:11px;background:#0e1928}.custodian strong{font-size:13px}.custodian p{font-size:11px;color:var(--muted);margin:6px 0 0}.otp{display:flex;align-items:center;justify-content:space-between;margin-top:14px;background:#0c1726;border:1px dashed #40516a;border-radius:10px;padding:12px}.otp-code{font:700 20px ui-monospace,monospace;letter-spacing:.18em;color:var(--teal)}#map{height:240px;border-radius:10px;background:#0c1726;z-index:0}.map-foot{font-size:11px;color:var(--muted);margin-top:10px}table{width:100%;border-collapse:collapse;text-align:left;font-size:12px}th{font-weight:550;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em}td,th{padding:11px 9px;border-bottom:1px solid #243349;vertical-align:top}td code{font:10px ui-monospace,monospace;color:#a9bad0;overflow-wrap:anywhere}.result{font-weight:700}.result.ok{color:var(--green)}.result.fail{color:var(--red)}.event{font-weight:650}.event-detail{display:block;color:var(--muted);font-weight:400;font-size:11px;margin-top:4px}.table-wrap{overflow:auto;max-height:370px}.alert{display:none;margin-bottom:15px;padding:12px 15px;border:1px solid #783646;background:#391e2a;border-radius:10px;color:#ffc5ce;font-size:13px;font-weight:650}.alert.show{display:block}.empty{text-align:center;color:var(--muted);padding:24px}.footer{color:#64768d;text-align:center;font-size:11px;margin-top:22px}.leaflet-container{font:12px system-ui;background:#132238}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#132238;color:var(--text)}@media(max-width:950px){.span-3,.span-4{grid-column:span 6}.span-5,.span-7,.span-8{grid-column:span 12}}@media(max-width:620px){.shell{padding:15px 13px 32px}.top{align-items:flex-start;flex-direction:column}.top-right{width:100%;justify-content:space-between}.connection{font-size:11px}.hero{align-items:flex-start;flex-direction:column}.hero-meta{width:100%;justify-content:space-between;gap:10px}.span-3,.span-4,.span-5,.span-7,.span-8,.span-12{grid-column:span 12}.case-fields,.custody-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.tabs{width:100%}.tabs button{flex:1;padding:9px 7px;font-size:12px}}@media print{body{background:#fff;color:#111}.shell{max-width:none;padding:0}.top,.tabs,.no-print,.footer{display:none!important}.card,.hero{background:#fff;color:#111;border:1px solid #bbb;break-inside:avoid}.card h2,.metric,.kv strong,.hero-meta strong,.integrity strong{color:#111}.muted,.card-sub,.kv div,.hero-meta,.map-foot,.custodian p{color:#444}.view[hidden]{display:none!important}#map{height:180px}.table-wrap{max-height:none}td,th{border-color:#ccc;color:#111}.chain-value,td code{color:#333}}
-    :root[data-theme="light"] body{background:radial-gradient(ellipse at 80% -10%,#dcecf3 0,transparent 36%),var(--bg)}
-    :root[data-theme="light"] .card{background:linear-gradient(150deg,#fff,#f7fafc)}
-    :root[data-theme="light"] .hero{background:linear-gradient(100deg,#e6f2f6,#f2f7fb);border-color:#cedce5}
-    :root[data-theme="light"] .connection,:root[data-theme="light"] .custodian,:root[data-theme="light"] .otp,:root[data-theme="light"] .field input,:root[data-theme="light"] .field select{background:#fff;color:var(--text);border-color:var(--line)}
-    :root[data-theme="light"] .secondary{background:#e7eef5;color:var(--text);border-color:var(--line)}
-    :root[data-theme="light"] .tab.active{background:#e3edf3;color:var(--text);border-color:#c8d7e1}
-    :root[data-theme="light"] .status-icon{background:#d8f1e6}:root[data-theme="light"] .status-icon.warn{background:#fff0d6}:root[data-theme="light"] .status-icon.bad{background:#ffe0e5}
-    :root[data-theme="light"] .integrity-icon{background:#d8f1e6}:root[data-theme="light"] .bar{background:#d8e2ea}
-    :root[data-theme="light"] td,:root[data-theme="light"] th{border-color:#dce4ec}:root[data-theme="light"] td code,:root[data-theme="light"] .chain-value{color:#42566d}
+    :root {
+      color-scheme: dark;
+      --bg: #0b1220;
+      --panel: #111c2d;
+      --panel2: #152238;
+      --line: #26364b;
+      --text: #e8eef6;
+      --muted: #8ea1b8;
+      --teal: #42d6bd;
+      --blue: #6ba8ff;
+      --amber: #f2b95d;
+      --red: #fb7185;
+      --green: #62d8a6;
+      --radius: 15px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f2f6fa;
+      --line: #d8e1eb;
+      --text: #182638;
+      --muted: #61748a;
+      --teal: #087f75;
+      --blue: #2563eb;
+      --amber: #a66408;
+      --red: #c43550;
+      --green: #168553
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 80% -10%, #173254 0, transparent 36%), var(--bg);
+      color: var(--text);
+      min-height: 100vh
+    }
+
+    button,
+    input,
+    select {
+      font: inherit
+    }
+
+    button {
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-weight: 650;
+      color: #06151a;
+      background: var(--teal);
+      cursor: pointer;
+      transition: .15s
+    }
+
+    button:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px)
+    }
+
+    button:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+      transform: none
+    }
+
+    .secondary {
+      background: #1b2a40;
+      color: var(--text);
+      border-color: var(--line)
+    }
+
+    .quiet {
+      background: transparent;
+      color: var(--muted);
+      border-color: var(--line)
+    }
+
+    .danger-btn {
+      background: #542333;
+      color: #ffdce2;
+      border-color: #774052
+    }
+
+    .shell {
+      max-width: 1440px;
+      margin: auto;
+      padding: 25px clamp(16px, 3vw, 42px) 48px
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #56e0c4, #168e9c);
+      display: grid;
+      place-items: center;
+      color: #062128;
+      font-size: 22px;
+      font-weight: 900
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--teal);
+      font-weight: 750
+    }
+
+    .brand h1 {
+      font-size: 19px;
+      margin: 3px 0 0;
+      letter-spacing: -.02em
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .connection {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 12px;
+      background: #101c2c;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: #73849a;
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px #73849a22
+    }
+
+    .dot.online {
+      background: var(--green);
+      box-shadow: 0 0 0 4px #62d8a622
+    }
+
+    .dot.lost {
+      background: var(--red);
+      box-shadow: 0 0 0 4px #fb718522
+    }
+
+    .tabs {
+      display: flex;
+      gap: 7px;
+      margin: 22px 0
+    }
+
+    .tab {
+      background: transparent;
+      color: var(--muted);
+      border-color: transparent
+    }
+
+    .tab.active {
+      background: #19283b;
+      color: var(--text);
+      border-color: #30435b
+    }
+
+    .view[hidden] {
+      display: none !important
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 19px 22px;
+      border: 1px solid #294057;
+      background: linear-gradient(100deg, #12273a, #122033);
+      border-radius: var(--radius);
+      margin-bottom: 17px
+    }
+
+    .hero-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px
+    }
+
+    .hero-status {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 21px;
+      font-weight: 720
+    }
+
+    .status-icon {
+      width: 35px;
+      height: 35px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: #173e3d;
+      color: var(--green)
+    }
+
+    .status-icon.warn {
+      background: #48391e;
+      color: var(--amber)
+    }
+
+    .status-icon.bad {
+      background: #492331;
+      color: var(--red)
+    }
+
+    .status-icon.transit {
+      background: #1b3556;
+      color: var(--blue)
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 28px;
+      color: var(--muted);
+      font-size: 12px
+    }
+
+    .hero-meta strong {
+      display: block;
+      color: var(--text);
+      font-size: 14px;
+      margin-top: 5px
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 16px
+    }
+
+    .card {
+      background: linear-gradient(150deg, #121f31, #101a2a);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 19px;
+      min-width: 0
+    }
+
+    .span-3 {
+      grid-column: span 3
+    }
+
+    .span-4 {
+      grid-column: span 4
+    }
+
+    .span-5 {
+      grid-column: span 5
+    }
+
+    .span-6 {
+      grid-column: span 6
+    }
+
+    .span-7 {
+      grid-column: span 7
+    }
+
+    .span-8 {
+      grid-column: span 8
+    }
+
+    .span-12 {
+      grid-column: span 12
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 17px
+    }
+
+    .card h2 {
+      font-size: 14px;
+      margin: 0;
+      letter-spacing: .01em
+    }
+
+    .card-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 5px
+    }
+
+    .tag {
+      font-size: 10px;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      color: var(--muted);
+      padding: 5px 8px;
+      white-space: nowrap
+    }
+
+    .tag.live {
+      border-color: #235c50;
+      color: var(--teal)
+    }
+
+    .tag.transit {
+      border-color: #2a4f7a;
+      color: var(--blue)
+    }
+
+    .tag.warn {
+      border-color: #694d1e;
+      color: var(--amber)
+    }
+
+    .metric {
+      font-size: 28px;
+      font-weight: 720;
+      letter-spacing: -.04em
+    }
+
+    .metric small {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+      letter-spacing: 0
+    }
+
+    .muted {
+      color: var(--muted)
+    }
+
+    .integrity {
+      display: flex;
+      align-items: center;
+      gap: 11px
+    }
+
+    .integrity-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #16382f;
+      color: var(--green);
+      display: grid;
+      place-items: center
+    }
+
+    .integrity strong {
+      font-size: 13px
+    }
+
+    .integrity p {
+      font-size: 11px;
+      color: var(--muted);
+      margin: 4px 0 0
+    }
+
+    .kv {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+      margin-top: 16px
+    }
+
+    .kv div {
+      font-size: 11px;
+      color: var(--muted)
+    }
+
+    .kv strong {
+      display: block;
+      color: var(--text);
+      font-size: 12px;
+      margin-top: 5px;
+      font-weight: 600;
+      overflow-wrap: anywhere
+    }
+
+    .case-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px
+    }
+
+    .field label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin: 0 0 6px
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      min-width: 0;
+      background: #0c1726;
+      border: 1px solid #2b3b50;
+      border-radius: 8px;
+      color: var(--text);
+      padding: 10px 11px;
+      outline: none
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--teal)
+    }
+
+    .field.full {
+      grid-column: 1/-1
+    }
+
+    .field input[readonly] {
+      color: #a9bad0
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-top: 14px
+    }
+
+    .card-actions button {
+      font-size: 12px;
+      padding: 9px 12px
+    }
+
+    .sensor-list {
+      display: grid;
+      gap: 12px
+    }
+
+    .sensor {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px
+    }
+
+    .sensor span:first-child {
+      color: var(--muted)
+    }
+
+    .sensor strong {
+      font-variant-numeric: tabular-nums
+    }
+
+    .sensor small {
+      color: var(--muted);
+      margin-left: 4px
+    }
+
+    .bar {
+      height: 4px;
+      background: #26384c;
+      border-radius: 99px;
+      margin-top: 7px;
+      overflow: hidden
+    }
+
+    .bar i {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: var(--teal);
+      border-radius: 99px;
+      transition: width .3s
+    }
+
+    .chain-value {
+      font: 11px ui-monospace, SFMono-Regular, Consolas, monospace;
+      color: #aabbd0;
+      overflow-wrap: anywhere;
+      margin-top: 11px
+    }
+
+    /* Workflow Stepper */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px
+    }
+
+    .step {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: #0e1928;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      transition: .2s
+    }
+
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      background: #1a293d;
+      color: var(--muted);
+      flex-shrink: 0
+    }
+
+    .step-title {
+      font-size: 12px;
+      font-weight: 650
+    }
+
+    .step-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px
+    }
+
+    .step.active {
+      border-color: var(--teal);
+      background: rgba(66, 214, 189, .08)
+    }
+
+    .step.active .step-num {
+      background: var(--teal);
+      color: #06151a
+    }
+
+    .step.done {
+      border-color: #245448
+    }
+
+    .step.done .step-num {
+      background: #16382f;
+      color: var(--green)
+    }
+
+    .custody-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px
+    }
+
+    .custodian {
+      border: 1px solid var(--line);
+      padding: 13px;
+      border-radius: 11px;
+      background: #0e1928
+    }
+
+    .custodian strong {
+      font-size: 13px
+    }
+
+    .custodian p {
+      font-size: 11px;
+      color: var(--muted);
+      margin: 6px 0 0
+    }
+
+    .otp {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      background: #0c1726;
+      border: 1px dashed #40516a;
+      border-radius: 10px;
+      padding: 12px 14px
+    }
+
+    .otp-code {
+      font: 700 22px ui-monospace, monospace;
+      letter-spacing: .22em;
+      color: var(--teal)
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer
+    }
+
+    .check-row input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--teal)
+    }
+
+    .transit-banner {
+      display: none;
+      margin-bottom: 15px;
+      padding: 12px 15px;
+      border: 1px solid #2a4f7a;
+      background: #12253d;
+      border-radius: 10px;
+      color: #b8d7ff;
+      font-size: 13px;
+      font-weight: 600
+    }
+
+    .transit-banner.show {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap
+    }
+
+    #map,
+    #mapCust {
+      height: 240px;
+      border-radius: 10px;
+      background: #0c1726;
+      z-index: 0
+    }
+
+    .map-foot {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 10px
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 12px
+    }
+
+    th {
+      font-weight: 550;
+      color: var(--muted);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .1em
+    }
+
+    td,
+    th {
+      padding: 11px 9px;
+      border-bottom: 1px solid #243349;
+      vertical-align: top
+    }
+
+    td code {
+      font: 10px ui-monospace, monospace;
+      color: #a9bad0;
+      overflow-wrap: anywhere
+    }
+
+    .result {
+      font-weight: 700
+    }
+
+    .result.ok {
+      color: var(--green)
+    }
+
+    .result.fail {
+      color: var(--red)
+    }
+
+    .event {
+      font-weight: 650
+    }
+
+    .event-detail {
+      display: block;
+      color: var(--muted);
+      font-weight: 400;
+      font-size: 11px;
+      margin-top: 4px
+    }
+
+    .table-wrap {
+      overflow: auto;
+      max-height: 370px
+    }
+
+    .alert {
+      display: none;
+      margin-bottom: 15px;
+      padding: 12px 15px;
+      border: 1px solid #783646;
+      background: #391e2a;
+      border-radius: 10px;
+      color: #ffc5ce;
+      font-size: 13px;
+      font-weight: 650
+    }
+
+    .alert.show {
+      display: block
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px
+    }
+
+    .footer {
+      color: #64768d;
+      text-align: center;
+      font-size: 11px;
+      margin-top: 22px
+    }
+
+    .leaflet-container {
+      font: 12px system-ui;
+      background: #132238
+    }
+
+    .leaflet-popup-content-wrapper,
+    .leaflet-popup-tip {
+      background: #132238;
+      color: var(--text)
+    }
+
+    @media(max-width:950px) {
+
+      .span-3,
+      .span-4,
+      .span-6 {
+        grid-column: span 6
+      }
+
+      .span-5,
+      .span-7,
+      .span-8 {
+        grid-column: span 12
+      }
+
+      .stepper {
+        grid-template-columns: 1fr 1fr
+      }
+    }
+
+    @media(max-width:620px) {
+      .shell {
+        padding: 15px 13px 32px
+      }
+
+      .top {
+        align-items: flex-start;
+        flex-direction: column
+      }
+
+      .top-right {
+        width: 100%;
+        justify-content: space-between
+      }
+
+      .connection {
+        font-size: 11px
+      }
+
+      .hero {
+        align-items: flex-start;
+        flex-direction: column
+      }
+
+      .hero-meta {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px
+      }
+
+      .span-3,
+      .span-4,
+      .span-5,
+      .span-6,
+      .span-7,
+      .span-8,
+      .span-12 {
+        grid-column: span 12
+      }
+
+      .case-fields,
+      .custody-grid,
+      .stepper {
+        grid-template-columns: 1fr
+      }
+
+      .field.full {
+        grid-column: auto
+      }
+
+      .tabs {
+        width: 100%
+      }
+
+      .tabs button {
+        flex: 1;
+        padding: 9px 7px;
+        font-size: 12px
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        color: #111
+      }
+
+      .shell {
+        max-width: none;
+        padding: 0
+      }
+
+      .top,
+      .tabs,
+      .no-print,
+      .footer {
+        display: none !important
+      }
+
+      .card,
+      .hero,
+      .step {
+        background: #fff;
+        color: #111;
+        border: 1px solid #bbb;
+        break-inside: avoid
+      }
+
+      .card h2,
+      .metric,
+      .kv strong,
+      .hero-meta strong,
+      .integrity strong {
+        color: #111
+      }
+
+      .muted,
+      .card-sub,
+      .kv div,
+      .hero-meta,
+      .map-foot,
+      .custodian p,
+      .step-sub {
+        color: #444
+      }
+
+      .view[hidden] {
+        display: none !important
+      }
+
+      #map,
+      #mapCust {
+        height: 180px
+      }
+
+      .table-wrap {
+        max-height: none
+      }
+
+      td,
+      th {
+        border-color: #ccc;
+        color: #111
+      }
+
+      .chain-value,
+      td code {
+        color: #333
+      }
+    }
+
+    :root[data-theme="light"] body {
+      background: radial-gradient(ellipse at 80% -10%, #dcecf3 0, transparent 36%), var(--bg)
+    }
+
+    :root[data-theme="light"] .card {
+      background: linear-gradient(150deg, #fff, #f7fafc)
+    }
+
+    :root[data-theme="light"] .hero {
+      background: linear-gradient(100deg, #e6f2f6, #f2f7fb);
+      border-color: #cedce5
+    }
+
+    :root[data-theme="light"] .connection,
+    :root[data-theme="light"] .custodian,
+    :root[data-theme="light"] .otp,
+    :root[data-theme="light"] .step,
+    :root[data-theme="light"] .field input,
+    :root[data-theme="light"] .field select {
+      background: #fff;
+      color: var(--text);
+      border-color: var(--line)
+    }
+
+    :root[data-theme="light"] .step.active {
+      background: #e7f7f4;
+      border-color: var(--teal)
+    }
+
+    :root[data-theme="light"] .step-num {
+      background: #e3edf3
+    }
+
+    :root[data-theme="light"] .secondary {
+      background: #e7eef5;
+      color: var(--text);
+      border-color: var(--line)
+    }
+
+    :root[data-theme="light"] .tab.active {
+      background: #e3edf3;
+      color: var(--text);
+      border-color: #c8d7e1
+    }
+
+    :root[data-theme="light"] .status-icon {
+      background: #d8f1e6
+    }
+
+    :root[data-theme="light"] .status-icon.warn {
+      background: #fff0d6
+    }
+
+    :root[data-theme="light"] .status-icon.bad {
+      background: #ffe0e5
+    }
+
+    :root[data-theme="light"] .status-icon.transit {
+      background: #dcebff
+    }
+
+    :root[data-theme="light"] .integrity-icon {
+      background: #d8f1e6
+    }
+
+    :root[data-theme="light"] .bar {
+      background: #d8e2ea
+    }
+
+    :root[data-theme="light"] .transit-banner {
+      background: #e7f1ff;
+      border-color: #b8d4fa;
+      color: #1b437a
+    }
+
+    :root[data-theme="light"] td,
+    :root[data-theme="light"] th {
+      border-color: #dce4ec
+    }
+
+    :root[data-theme="light"] td code,
+    :root[data-theme="light"] .chain-value {
+      color: #42566d
+    }
   </style>
 </head>
+
 <body>
-<main class="shell">
-  <header class="top">
-    <div class="brand"><div class="brand-mark" aria-hidden="true">T</div><div><div class="eyebrow">Evidence integrity system</div><h1>TraceLock</h1></div></div>
-    <div class="top-right"><div class="connection"><i class="dot" id="connDot"></i><span id="bleStatus">Device disconnected</span></div><button id="themeToggle" class="secondary" type="button" aria-label="Switch theme">☀ Light mode</button><button id="btnConnect" type="button">Connect device</button></div>
-  </header>
-  <nav class="tabs no-print" aria-label="Dashboard views"><button class="tab active" id="tabAuth" type="button">Authority</button><button class="tab" id="tabCust" type="button">Custody handover</button></nav>
-  <div id="alertBar" class="alert" role="alert">⚠ <span id="alertMsg"></span></div>
+  <main class="shell">
+    <header class="top">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">T</div>
+        <div>
+          <div class="eyebrow">Evidence integrity system</div>
+          <h1>TraceLock</h1>
+        </div>
+      </div>
+      <div class="top-right">
+        <div class="connection"><i class="dot" id="connDot"></i><span id="bleStatus">Device disconnected</span></div>
+        <button id="themeToggle" class="secondary" type="button" aria-label="Switch theme">☀ Light mode</button>
+        <button id="btnConnect" type="button">Connect device</button>
+      </div>
+    </header>
 
-  <section id="authView" class="view" aria-label="Authority dashboard">
-    <div class="hero"><div><div class="hero-label">EVIDENCE CONDITION</div><div class="hero-status"><span id="statusIcon" class="status-icon">✓</span><span id="liveBadge">Awaiting device</span></div></div><div class="hero-meta"><div>CASE<strong id="heroCase">CASE-2026-041</strong></div><div>EVIDENCE<strong id="heroEvidence">EVD-992-WEAPON</strong></div><div>LAST SIGNAL<strong id="lastPing">—</strong></div></div></div>
-    <div class="grid">
-      <article class="card span-4"><div class="card-head"><div><h2>Case registration</h2><div class="card-sub">Link this device to an evidence record</div></div><span class="tag">Authority</span></div><div class="case-fields"><div class="field"><label for="caseId">Case ID</label><input id="caseId" value="CASE-2026-041"></div><div class="field"><label for="evidenceId">Evidence ID</label><input id="evidenceId" value="EVD-992-WEAPON"></div><div class="field full"><label for="deviceId">Device identifier</label><input id="deviceId" value="EVIDENCE-BOX-01" readonly></div></div><div class="card-actions"><button id="armBtn" type="button">Start custody monitoring</button></div></article>
-      <article class="card span-4"><div class="card-head"><div><h2>Integrity verification</h2><div class="card-sub">HMAC signature and event continuity</div></div><span class="tag">SHA-256</span></div><div class="integrity"><div id="chainIcon" class="integrity-icon">✓</div><div><strong id="chainBadge">Chain ready</strong><p id="chainDetail">Waiting for the first signed packet</p></div></div><div class="chain-value" id="chainHead">Head · 0000000000000000</div><div class="kv"><div>VERIFIED PACKETS<strong id="verifiedCount">0</strong></div><div>CHAIN ISSUES<strong id="issueCount">0</strong></div></div></article>
-      <article class="card span-4"><div class="card-head"><div><h2>Chain of custody</h2><div class="card-sub">Current assigned custodian</div></div><span class="tag">Live record</span></div><div class="metric" id="currentHolder" style="font-size:18px">Investigating Officer (Admin)</div><div class="kv"><div>MONITORING<strong id="monitorState">Not started</strong></div><div>DEVICE<strong>EVIDENCE-BOX-01</strong></div></div><div class="card-actions no-print"><button class="secondary" id="reportBtn" type="button">Print / save report</button></div></article>
-      <article class="card span-4"><div class="card-head"><div><h2>Sensor telemetry</h2><div class="card-sub">Latest signed readings from the enclosure</div></div><span class="tag" id="sensorTag">No data</span></div><div class="sensor-list"><div><div class="sensor"><span>Ambient light</span><strong><b id="ldrValue">—</b><small>/ 4095</small></strong></div><div class="bar"><i id="ldrBar"></i></div></div><div class="sensor"><span>Acceleration</span><strong id="gValue">— <small>g</small></strong></div><div class="sensor"><span>Orientation</span><strong id="angValue">— <small>°</small></strong></div><div class="sensor"><span>Latest event</span><strong id="lastEvent">—</strong></div></div></article>
-      <article class="card span-8"><div class="card-head"><div><h2>Evidence location</h2><div class="card-sub">Browser-assisted location · location is not part of the device signature</div></div><button id="simulateBtn" class="quiet no-print" type="button">Simulate transit</button></div><div id="map" aria-label="Evidence location map"></div><div id="gpsText" class="map-foot">Location permission has not been granted · demo coordinates shown</div></article>
-      <article class="card span-12"><div class="card-head"><div><h2>Verified event timeline</h2><div class="card-sub">Device events and local custody actions, newest first</div></div><span class="tag" id="eventCount">0 events</span></div><div class="table-wrap"><table><thead><tr><th>Sequence</th><th>Time</th><th>Event / details</th><th>Hash</th><th>Verification</th></tr></thead><tbody id="logBody"><tr><td class="empty" colspan="5">Connect the evidence box to receive signed events.</td></tr></tbody></table></div></article>
-    </div>
-  </section>
+    <nav class="tabs no-print" aria-label="Dashboard views">
+      <button class="tab active" id="tabAuth" type="button">Authority</button>
+      <button class="tab" id="tabCust" type="button">Custody handover</button>
+    </nav>
 
-  <section id="custView" class="view" hidden aria-label="Custody handover dashboard">
-    <div class="hero"><div><div class="hero-label">CONTROLLED HANDOVER</div><div class="hero-status"><span class="status-icon">⇄</span><span>Custody transfer</span></div></div><div class="hero-meta"><div>CASE<strong id="custCase">CASE-2026-041</strong></div><div>EVIDENCE<strong id="custEvd">EVD-992-WEAPON</strong></div></div></div>
-    <div class="grid">
-      <article class="card span-7"><div class="card-head"><div><h2>Handover authorization</h2><div class="card-sub">Generate a local demo code and record the receiving officer</div></div><span class="tag">Demo workflow</span></div><div class="custody-grid"><div class="custodian"><div class="eyebrow">RELEASING CUSTODIAN</div><strong id="custHolder">Investigating Officer (Admin)</strong><p>Currently responsible for this evidence item</p></div><div class="custodian"><div class="eyebrow">RECEIVING CUSTODIAN</div><strong id="nextHolder">Awaiting handover</strong><p>Enter officer details below</p></div></div><div class="case-fields" style="margin-top:15px"><div class="field"><label for="roleSelect">Receiving role</label><select id="roleSelect"><option>Forensic Analyst</option><option>Evidence Officer</option><option>Investigating Officer</option><option>Laboratory Custodian</option><option>Other Authorized Officer</option></select></div><div class="field"><label for="officerName">Officer name</label><input id="officerName" placeholder="Full name" autocomplete="name"></div><div class="field"><label for="otpInput">Handover code</label><input id="otpInput" inputmode="numeric" maxlength="4" placeholder="4-digit code"></div><div class="field"><label>Local authorization code</label><div class="otp"><span id="otpDisplay" class="muted" style="font-size:12px">Not generated</span><span id="otpCode" class="otp-code"></span></div></div></div><div class="card-actions no-print"><button id="generateOtp" class="secondary" type="button">Generate handover code</button><button id="acceptCustody" type="button">Accept handover</button></div><p class="card-sub">Demo limitation: this code is generated in the browser and is not a cryptographic or institutional authorization.</p></article>
-      <article class="card span-5"><div class="card-head"><div><h2>Handover location</h2><div class="card-sub">Host-assisted coordinates at acceptance</div></div><span class="tag">Browser GPS</span></div><div id="mapCust" style="height:240px;border-radius:10px;background:#0c1726"></div><div id="gpsCust" class="map-foot">Waiting for browser location</div></article>
-      <article class="card span-12"><div class="card-head"><div><h2>Custody activity</h2><div class="card-sub">Handover actions are recorded in this dashboard session</div></div></div><p class="muted" style="font-size:12px">Use the Authority view for the complete event timeline and device integrity status.</p></article>
+    <div id="alertBar" class="alert" role="alert">⚠ <span id="alertMsg"></span></div>
+    <div id="transitBanner" class="transit-banner" role="status">
+      <span id="transitBannerText">Box is in transit — awaiting 4-digit OTP confirmation from receiving
+        custodian.</span>
+      <button class="secondary no-print" id="jumpToReceive" type="button" style="padding:6px 10px;font-size:12px">Open
+        Receive Panel</button>
     </div>
-  </section>
-  <footer class="footer">TraceLock · Local dashboard session · Keep the original signed device log for evidentiary retention</footer>
-</main>
-<script>
-(() => {
-  'use strict';
-  const SERVICE_UUID='4fafc201-1fb5-459e-8fcc-c5c9c331914b';
-  const CHAR_UUID='beb5483e-36e1-4688-b7f5-ea07361b26a8';
-  const SECRET='EVBOX_SECRET_KEY_2026';
-  const GENESIS='0000000000000000';
-  const $=id=>document.getElementById(id);
-  let armed=false, lastHash=null, lastPingTime=0, watchdogTimer=null, lostReported=false, activeOTP=null, verifiedCount=0, issueCount=0, rowCount=0, chainCompromised=false;
-  let currentLat=18.5204,currentLng=73.8567,map=null,mapMarker=null,mapCust=null,mapCustMarker=null,locationSource='Demo coordinates';
-  const setText=(id,value)=>{$(id).textContent=value};
-  function setTheme(theme){document.documentElement.dataset.theme=theme;const light=theme==='light';$('themeToggle').textContent=light?'☾ Dark mode':'☀ Light mode';$('themeToggle').setAttribute('aria-label',`Switch to ${light?'dark':'light'} theme`);try{localStorage.setItem('tracelock-theme',theme)}catch(_){}}
-  function refreshCase(){setText('heroCase',$('caseId').value||'—');setText('heroEvidence',$('evidenceId').value||'—');setText('custCase',$('caseId').value||'—');setText('custEvd',$('evidenceId').value||'—')}
-  function setStatus(kind,text){const icon=$('statusIcon');icon.className='status-icon'+(kind==='warn'?' warn':kind==='bad'?' bad':'');icon.textContent=kind==='bad'?'!':kind==='warn'?'↗':'✓';setText('liveBadge',text);if(kind==='bad'){ $('alertMsg').textContent=text;$('alertBar').classList.add('show') }}
-  function setIntegrity(ok,message){$('chainBadge').textContent=ok?'Chain verified':'Integrity issue';$('chainDetail').textContent=message;$('chainIcon').textContent=ok?'✓':'!';$('chainIcon').style.background=ok?'#16382f':'#492331';$('chainIcon').style.color=ok?'var(--green)':'var(--red)';$('chainHead').textContent=`Head · ${lastHash||GENESIS}`}
-  function setConnection(state,label){$('connDot').className='dot'+(state==='online'?' online':state==='lost'?' lost':'');setText('bleStatus',label)}
-  function updateLocation(lat,lng,source){currentLat=lat;currentLng=lng;locationSource=source;[map,mapCust].forEach(m=>{if(m){m.setView([lat,lng],15);const marker=m===map?mapMarker:mapCustMarker;if(marker)marker.setLatLng([lat,lng])}});const label=`${source}: ${lat.toFixed(5)}, ${lng.toFixed(5)}`;setText('gpsText',label);setText('gpsCust',label)}
-  function initMaps(){if(!window.L)return;map=L.map('map',{scrollWheelZoom:false}).setView([currentLat,currentLng],14);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(map);mapMarker=L.marker([currentLat,currentLng]).addTo(map).bindPopup('Evidence box location');mapCust=L.map('mapCust',{scrollWheelZoom:false}).setView([currentLat,currentLng],14);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(mapCust);mapCustMarker=L.marker([currentLat,currentLng]).addTo(mapCust).bindPopup('Handover location');document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{map?.invalidateSize();mapCust?.invalidateSize()},50)))}
-  function initGeo(){if(!navigator.geolocation){setText('gpsText','Browser geolocation unavailable · demo coordinates shown');setText('gpsCust','Browser geolocation unavailable');return}navigator.geolocation.watchPosition(pos=>updateLocation(pos.coords.latitude,pos.coords.longitude,'Browser GPS'),()=>{setText('gpsText','Location permission unavailable · demo coordinates shown');setText('gpsCust','Location permission unavailable')},{enableHighAccuracy:true,maximumAge:15000,timeout:12000})}
-  function switchTab(tab){const auth=tab==='auth';$('authView').hidden=!auth;$('custView').hidden=auth;$('tabAuth').classList.toggle('active',auth);$('tabCust').classList.toggle('active',!auth);refreshCase();setTimeout(()=>{map?.invalidateSize();mapCust?.invalidateSize()},60)}
-  async function hmacVerify(raw,expected){if(!window.crypto?.subtle)throw new Error('Web Crypto requires HTTPS or localhost');const enc=new TextEncoder(),key=await crypto.subtle.importKey('raw',enc.encode(SECRET),{name:'HMAC',hash:'SHA-256'},false,['sign']);const sig=await crypto.subtle.sign('HMAC',key,enc.encode(raw));const hex=Array.from(new Uint8Array(sig)).slice(0,8).map(b=>b.toString(16).padStart(2,'0')).join('');return typeof expected==='string'&&hex.toLowerCase()===expected.toLowerCase()}
-  function appendRow(seq,event,hash,valid,detail=''){const body=$('logBody');if(rowCount===0)body.replaceChildren();rowCount++;const tr=document.createElement('tr');const values=[String(seq),new Date().toLocaleString(),event,hash||'—'];for(const value of values){const td=document.createElement('td');if(value===event){const b=document.createElement('span');b.className='event';b.textContent=value;td.append(b);if(detail){const small=document.createElement('span');small.className='event-detail';small.textContent=detail;td.append(small)}}else if(value===(hash||'—')){const code=document.createElement('code');code.textContent=value;td.append(code)}else td.textContent=value;tr.append(td)}const td=document.createElement('td');td.className=`result ${valid?'ok':'fail'}`;td.textContent=valid?'✓ Verified':'✕ Unverified';tr.append(td);body.prepend(tr);setText('eventCount',`${rowCount} event${rowCount===1?'':'s'}`)}
-  function addLocalEvent(event,detail){appendRow('LOCAL',event,'LOCAL-ONLY',true,detail)}
-  function processPacket(pkt){const required=['seq','evt','prev','hash'];if(!pkt||typeof pkt!=='object'||required.some(k=>!(k in pkt))||!Number.isFinite(Number(pkt.seq))||typeof pkt.evt!=='string'||typeof pkt.prev!=='string'||typeof pkt.hash!=='string')throw new Error('Packet is missing required protocol fields');lastPingTime=Date.now();lostReported=false;setText('lastPing',new Date(lastPingTime).toLocaleTimeString());$('alertBar').classList.remove('show');if(Number.isFinite(Number(pkt.ldr))){const ldr=Math.max(0,Math.min(4095,Number(pkt.ldr)));setText('ldrValue',String(pkt.ldr));$('ldrBar').style.width=`${ldr/4095*100}%`}if(Number.isFinite(Number(pkt.g)))setText('gValue',`${Number(pkt.g).toFixed(2)} g`);if(Number.isFinite(Number(pkt.ang)))setText('angValue',`${Number(pkt.ang).toFixed(1)} °`);setText('lastEvent',pkt.evt);setText('sensorTag','Live');
-    const prior=lastHash===null?GENESIS:lastHash;const seq=Number(pkt.seq);const sequenceOk=lastHash===null?true:(seq>lastSeq);const prevOk=pkt.prev.toLowerCase()===prior.toLowerCase();
-    const verify=hmacVerify(`${pkt.seq}|${pkt.evt}|${pkt.prev}`,pkt.hash).then(sigOk=>{const valid=sigOk&&prevOk&&sequenceOk&&!chainCompromised;if(valid){verifiedCount++;setText('verifiedCount',String(verifiedCount));setIntegrity(true,'Signature and chain link verified')}else{chainCompromised=true;issueCount++;setText('issueCount',String(issueCount));setIntegrity(false,`${!sigOk?'HMAC signature mismatch':!prevOk?'Previous hash does not match chain head':!sequenceOk?'Sequence number did not advance':'Chain already compromised'}`);setStatus('bad','Integrity verification failed')}lastHash=pkt.hash;lastSeq=seq;$('chainHead').textContent=`Head · ${lastHash}`;
-      if(valid){if(pkt.evt==='LID_OPEN'||pkt.evt==='LIGHT_TAMPER')setStatus('bad',`Tamper event · ${pkt.evt}`);else if(pkt.evt==='FALL_DETECTED')setStatus('bad',`Impact detected · ${pkt.g??'—'} g`);else if(pkt.evt==='TILTED'||pkt.evt==='UPSIDE_DOWN')setStatus('warn',`${pkt.evt} · ${pkt.ang??'—'}°`);else if(pkt.evt==='LEVEL_RESTORED'||pkt.evt==='LID_CLOSED'||pkt.evt==='ALIVE'||pkt.evt==='ARMED')setStatus('safe',armed?'Monitoring · no active alert':'Device connected')}
-      const detail=`LDR ${pkt.ldr??'—'} · ${pkt.g??'—'} g · ${pkt.ang??'—'}°`;appendRow(pkt.seq,pkt.evt,pkt.hash,valid,detail);
-    }).catch(err=>{issueCount++;setText('issueCount',String(issueCount));setIntegrity(false,err.message);setStatus('bad','Unable to verify packet');appendRow(pkt.seq,pkt.evt,pkt.hash,false,'Verification unavailable')});return verify}
-  let lastSeq=null;
-  async function connectBLE(){if(!navigator.bluetooth){alert('Web Bluetooth is unavailable in this browser. Use a supported desktop browser over HTTPS or localhost.');return}const button=$('btnConnect');button.disabled=true;try{const device=await navigator.bluetooth.requestDevice({filters:[{name:'EVIDENCE-BOX-01'}],optionalServices:[SERVICE_UUID]});device.addEventListener('gattserverdisconnected',()=>{setConnection('','Device disconnected');button.disabled=false;button.textContent='Reconnect device';if(watchdogTimer){clearInterval(watchdogTimer);watchdogTimer=null}});const server=await device.gatt.connect();const service=await server.getPrimaryService(SERVICE_UUID);const characteristic=await service.getCharacteristic(CHAR_UUID);await characteristic.startNotifications();characteristic.addEventListener('characteristicvaluechanged',e=>{try{const packetText=new TextDecoder().decode(e.target.value);const pkt=JSON.parse(packetText);processPacket(pkt)}catch(err){issueCount++;setText('issueCount',String(issueCount));setIntegrity(false,`Packet error: ${err.message}`);setStatus('bad','Invalid BLE packet');appendRow('—','PACKET_ERROR','—',false,err.message)}});setConnection('online',`Connected · ${device.name||'EVIDENCE-BOX-01'}`);button.textContent='Connected';armed=armed; if(watchdogTimer)clearInterval(watchdogTimer);watchdogTimer=setInterval(()=>{if(armed&&lastPingTime&&Date.now()-lastPingTime>25000&&!lostReported){lostReported=true;setConnection('lost','Signal lost · no heartbeat');setStatus('bad','Signal lost · heartbeat timeout');appendRow('SYS','SIGNAL_LOST','—',false,'No heartbeat for more than 25 seconds')}},2000)}catch(err){if(err.name!=='NotFoundError')alert(`BLE connection error: ${err.message}`);button.disabled=false;button.textContent='Connect device'}}
-  function startMonitoring(){armed=true;setText('monitorState','Active');setStatus(lastPingTime?'safe':'warn',lastPingTime?'Monitoring · no active alert':'Monitoring · waiting for device');if(!lastPingTime)setConnection('','Monitoring · awaiting heartbeat');if(!watchdogTimer)watchdogTimer=setInterval(()=>{if(armed&&lastPingTime&&Date.now()-lastPingTime>25000&&!lostReported){lostReported=true;setConnection('lost','Signal lost · no heartbeat');setStatus('bad','Signal lost · heartbeat timeout');appendRow('SYS','SIGNAL_LOST','—',false,'No heartbeat for more than 25 seconds')}},2000)}
-  function generateOTP(){activeOTP=String(Math.floor(1000+Math.random()*9000));setText('otpDisplay','Code ready');setText('otpCode',activeOTP)}
-  function acceptCustody(){const entered=$('otpInput').value.trim();if(!activeOTP||entered!==activeOTP){alert('Invalid code. Generate a new handover code first.');return}const role=$('roleSelect').value,name=$('officerName').value.trim()||'Officer',prev=$('currentHolder').textContent,newHolder=`${role} · ${name}`;setText('currentHolder',newHolder);setText('custHolder',newHolder);setText('nextHolder','Handover accepted');addLocalEvent('CUSTODY_HANDOVER',`${prev} → ${newHolder} · ${currentLat.toFixed(5)}, ${currentLng.toFixed(5)} · ${locationSource}`);activeOTP=null;$('otpInput').value='';setText('otpDisplay','Accepted');setText('otpCode','');setTimeout(()=>setText('nextHolder','Awaiting handover'),2500)}
-  $('btnConnect').addEventListener('click',connectBLE);$('themeToggle').addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='light'?'dark':'light'));$('armBtn').addEventListener('click',startMonitoring);$('reportBtn').addEventListener('click',()=>window.print());$('tabAuth').addEventListener('click',()=>switchTab('auth'));$('tabCust').addEventListener('click',()=>switchTab('cust'));$('caseId').addEventListener('input',refreshCase);$('evidenceId').addEventListener('input',refreshCase);$('generateOtp').addEventListener('click',generateOTP);$('acceptCustody').addEventListener('click',acceptCustody);$('simulateBtn').addEventListener('click',()=>updateLocation(currentLat+0.0025,currentLng+0.0025,'Simulated GPS'));let savedTheme='dark';try{savedTheme=localStorage.getItem('tracelock-theme')||'dark'}catch(_){}setTheme(savedTheme);initMaps();initGeo();refreshCase();
-})();
-</script>
+
+    <!-- AUTHORITY DASHBOARD -->
+    <section id="authView" class="view" aria-label="Authority dashboard">
+      <div class="hero">
+        <div>
+          <div class="hero-label">EVIDENCE CONDITION</div>
+          <div class="hero-status">
+            <span id="statusIcon" class="status-icon">✓</span>
+            <span id="liveBadge">Awaiting device</span>
+          </div>
+        </div>
+        <div class="hero-meta">
+          <div>CASE<strong id="heroCase">CASE-2026-041</strong></div>
+          <div>EVIDENCE<strong id="heroEvidence">EVD-992-WEAPON</strong></div>
+          <div>CUSTODY STATE<strong id="heroCustodyState">Secured</strong></div>
+          <div>LAST SIGNAL<strong id="lastPing">—</strong></div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <article class="card span-4">
+          <div class="card-head">
+            <div>
+              <h2>Case registration</h2>
+              <div class="card-sub">Link this device to an evidence record</div>
+            </div>
+            <span class="tag">Authority</span>
+          </div>
+          <div class="case-fields">
+            <div class="field"><label for="caseId">Case ID</label><input id="caseId" value="CASE-2026-041"></div>
+            <div class="field"><label for="evidenceId">Evidence ID</label><input id="evidenceId" value="EVD-992-WEAPON">
+            </div>
+            <div class="field full"><label for="deviceId">Device identifier</label><input id="deviceId"
+                value="EVIDENCE-BOX-01" readonly></div>
+          </div>
+          <div class="card-actions">
+            <button id="armBtn" type="button">Start custody monitoring</button>
+          </div>
+        </article>
+
+        <article class="card span-4">
+          <div class="card-head">
+            <div>
+              <h2>Integrity verification</h2>
+              <div class="card-sub">HMAC signature and event continuity</div>
+            </div>
+            <span class="tag">SHA-256</span>
+          </div>
+          <div class="integrity">
+            <div id="chainIcon" class="integrity-icon">✓</div>
+            <div>
+              <strong id="chainBadge">Chain ready</strong>
+              <p id="chainDetail">Waiting for the first signed packet</p>
+            </div>
+          </div>
+          <div class="chain-value" id="chainHead">Head · 0000000000000000</div>
+          <div class="kv">
+            <div>VERIFIED PACKETS<strong id="verifiedCount">0</strong></div>
+            <div>CHAIN ISSUES<strong id="issueCount">0</strong></div>
+          </div>
+        </article>
+
+        <article class="card span-4">
+          <div class="card-head">
+            <div>
+              <h2>Chain of custody</h2>
+              <div class="card-sub">Current assigned custodian</div>
+            </div>
+            <span class="tag live" id="custodyTag">Secured</span>
+          </div>
+          <div class="metric" id="currentHolder" style="font-size:18px">Investigating Officer (Admin)</div>
+          <div class="kv">
+            <div>MONITORING<strong id="monitorState">Not started</strong></div>
+            <div>HANDOVERS<strong id="handoverCount">0 completed</strong></div>
+          </div>
+          <div class="card-actions no-print">
+            <button class="secondary" id="reportBtn" type="button">Print / save report</button>
+          </div>
+        </article>
+
+        <article class="card span-4">
+          <div class="card-head">
+            <div>
+              <h2>Sensor telemetry</h2>
+              <div class="card-sub">Latest signed readings from the enclosure</div>
+            </div>
+            <span class="tag" id="sensorTag">No data</span>
+          </div>
+          <div class="sensor-list">
+            <div>
+              <div class="sensor"><span>Ambient light</span><strong><b id="ldrValue">—</b><small>/ 4095</small></strong>
+              </div>
+              <div class="bar"><i id="ldrBar"></i></div>
+            </div>
+            <div class="sensor"><span>Acceleration</span><strong id="gValue">— <small>g</small></strong></div>
+            <div class="sensor"><span>Orientation</span><strong id="angValue">— <small>°</small></strong></div>
+            <div class="sensor"><span>Latest event</span><strong id="lastEvent">—</strong></div>
+          </div>
+        </article>
+
+        <article class="card span-8">
+          <div class="card-head">
+            <div>
+              <h2>Evidence location</h2>
+              <div class="card-sub">Browser-assisted location · location is not part of the device signature</div>
+            </div>
+            <button id="simulateBtn" class="quiet no-print" type="button">Simulate transit</button>
+          </div>
+          <div id="map" aria-label="Evidence location map"></div>
+          <div id="gpsText" class="map-foot">Location permission has not been granted · demo coordinates shown</div>
+        </article>
+
+        <article class="card span-12">
+          <div class="card-head">
+            <div>
+              <h2>Verified event timeline</h2>
+              <div class="card-sub">Device events and local custody actions, newest first</div>
+            </div>
+            <span class="tag" id="eventCount">0 events</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Sequence</th>
+                  <th>Time</th>
+                  <th>Event / details</th>
+                  <th>Hash</th>
+                  <th>Verification</th>
+                </tr>
+              </thead>
+              <tbody id="logBody">
+                <tr>
+                  <td class="empty" colspan="5">Connect the evidence box to receive signed events.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CUSTODY HANDOVER DASHBOARD -->
+    <section id="custView" class="view" hidden aria-label="Custody handover dashboard">
+      <div class="hero">
+        <div>
+          <div class="hero-label">END-TO-END CUSTODY WORKFLOW</div>
+          <div class="hero-status">
+            <span id="custStatusIcon" class="status-icon">⇄</span>
+            <span id="custWorkflowBadge">Ready to dispatch</span>
+          </div>
+        </div>
+        <div class="hero-meta">
+          <div>CASE<strong id="custCase">CASE-2026-041</strong></div>
+          <div>EVIDENCE<strong id="custEvd">EVD-992-WEAPON</strong></div>
+          <div>CURRENT HOLDER<strong id="custHeroHolder">Investigating Officer (Admin)</strong></div>
+        </div>
+      </div>
+
+      <!-- 4-Stage Workflow Stepper -->
+      <div class="stepper" aria-label="Box transfer stages">
+        <div class="step done" id="step1">
+          <div class="step-num">1</div>
+          <div>
+            <div class="step-title">Sealed &amp; Registered</div>
+            <div class="step-sub">Box assigned to sender</div>
+          </div>
+        </div>
+        <div class="step active" id="step2">
+          <div class="step-num">2</div>
+          <div>
+            <div class="step-title">Dispatch &amp; Issue OTP</div>
+            <div class="step-sub">Sender initiates transfer</div>
+          </div>
+        </div>
+        <div class="step" id="step3">
+          <div class="step-num">3</div>
+          <div>
+            <div class="step-title">In Transit</div>
+            <div class="step-sub">Live BLE &amp; GPS tracking</div>
+          </div>
+        </div>
+        <div class="step" id="step4">
+          <div class="step-num">4</div>
+          <div>
+            <div class="step-title">OTP Verified &amp; Received</div>
+            <div class="step-sub">Custody formally transferred</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <!-- STEP A: SENDER / DISPATCH -->
+        <article class="card span-6">
+          <div class="card-head">
+            <div>
+              <h2>1. Send box (Releasing custodian)</h2>
+              <div class="card-sub">Assign destination officer and generate a 4-digit handover OTP</div>
+            </div>
+            <span class="tag" id="sendTag">Step 1</span>
+          </div>
+          <div class="custodian" style="margin-bottom:14px">
+            <div class="eyebrow">RELEASING CUSTODIAN</div>
+            <strong id="custHolder">Investigating Officer (Admin)</strong>
+            <p>Currently responsible for this evidence box</p>
+          </div>
+          <div class="case-fields">
+            <div class="field">
+              <label for="roleSelect">Destination role</label>
+              <select id="roleSelect">
+                <option>Collecting Officer (Crime Scene)</option>
+                <option>Transport Officer</option>
+                <option>Forensic Lab Technician</option>
+                <option>Evidence Custodian</option>
+                <option>Court Official</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="officerName">Receiving officer name / ID</label>
+              <input id="officerName" placeholder="e.g., Insp. R. Sharma (ID-402)" autocomplete="name">
+            </div>
+            <div class="field full">
+              <label for="dispatchNote">Transit note / seal reference (optional)</label>
+              <input id="dispatchNote" placeholder="e.g., Sealed in vehicle MH-12-AB-1024 to Forensic Lab">
+            </div>
+          </div>
+          <div class="otp">
+            <div>
+              <div style="font-size:11px;color:var(--muted)">4-DIGIT HANDOVER OTP</div>
+              <span id="otpDisplay" class="muted" style="font-size:12px">Not issued yet</span>
+            </div>
+            <span id="otpCode" class="otp-code"></span>
+          </div>
+          <div class="card-actions no-print">
+            <button id="dispatchBtn" type="button">Dispatch box &amp; generate OTP</button>
+            <button id="cancelDispatchBtn" class="danger-btn" type="button" disabled>Cancel dispatch</button>
+          </div>
+        </article>
+
+        <!-- STEP B: RECEIVER / ACCEPT -->
+        <article class="card span-6">
+          <div class="card-head">
+            <div>
+              <h2>2. Receive box (Receiving custodian)</h2>
+              <div class="card-sub">Inspect box integrity and enter the 4-digit OTP to accept custody</div>
+            </div>
+            <span class="tag" id="receiveTag">Waiting</span>
+          </div>
+          <div class="custodian" style="margin-bottom:14px">
+            <div class="eyebrow">PENDING RECIPIENT</div>
+            <strong id="nextHolder">No active dispatch</strong>
+            <p id="pendingMeta">Initiate a dispatch on the left to begin transfer</p>
+          </div>
+          <div class="case-fields">
+            <div class="field full">
+              <label for="otpInput">Enter 4-digit handover OTP</label>
+              <input id="otpInput" inputmode="numeric" maxlength="4" placeholder="Enter 4-digit OTP from sender"
+                disabled>
+            </div>
+          </div>
+          <label class="check-row">
+            <input id="sealCheck" type="checkbox" disabled>
+            <span>I have inspected the physical enclosure and verified the TraceLock integrity status.</span>
+          </label>
+          <div class="card-actions no-print">
+            <button id="acceptCustody" type="button" disabled>Verify OTP &amp; accept custody</button>
+          </div>
+          <p class="card-sub" style="margin-top:12px">Demo note: OTP is generated locally in this browser session and
+            logged with host-assisted GPS coordinates.</p>
+        </article>
+
+        <!-- HANDOVER MAP -->
+        <article class="card span-5">
+          <div class="card-head">
+            <div>
+              <h2>Handover location</h2>
+              <div class="card-sub">Host-assisted coordinates recorded at dispatch &amp; receipt</div>
+            </div>
+            <button id="simulateBtnCust" class="quiet no-print" type="button"
+              style="padding:6px 10px;font-size:11px">Simulate transit</button>
+          </div>
+          <div id="mapCust"></div>
+          <div id="gpsCust" class="map-foot">Waiting for browser location</div>
+        </article>
+
+        <!-- CUSTODY HANDOVER HISTORY -->
+        <article class="card span-7">
+          <div class="card-head">
+            <div>
+              <h2>Custody handover log</h2>
+              <div class="card-sub">Complete send-to-receive chain for this session</div>
+            </div>
+            <span class="tag" id="custLogCount">0 transfers</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Action</th>
+                  <th>From → To</th>
+                  <th>Location</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="custLogBody">
+                <tr>
+                  <td class="empty" colspan="5">No custody transfers recorded yet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">TraceLock · Local dashboard session · Keep the original signed device log for evidentiary
+      retention</footer>
+  </main>
+
+  <script>
+    (() => {
+      'use strict';
+      const SERVICE_UUID = '4fafc201-1fb5-459e-8fcc-c5c9c331914b';
+      const CHAR_UUID = 'beb5483e-36e1-4688-b7f5-ea07361b26a8';
+      const SECRET = 'EVBOX_SECRET_KEY_2026';
+      const GENESIS = '0000000000000000';
+      const $ = id => document.getElementById(id);
+
+      let armed = false, lastHash = null, lastSeq = null, lastPingTime = 0, watchdogTimer = null, lostReported = false;
+      let verifiedCount = 0, issueCount = 0, rowCount = 0, custRowCount = 0, completedHandovers = 0, chainCompromised = false;
+      let currentLat = 18.5204, currentLng = 73.8567, map = null, mapMarker = null, mapCust = null, mapCustMarker = null, locationSource = 'Demo coordinates';
+
+      // End-to-end dispatch state
+      let pendingDispatch = null; // { otp, from, to, role, note, dispatchedAt, tamperDuringTransit }
+
+      const setText = (id, value) => { $(id).textContent = value; };
+
+      function setTheme(theme) {
+        document.documentElement.dataset.theme = theme;
+        const light = theme === 'light';
+        $('themeToggle').textContent = light ? '☾ Dark mode' : '☀ Light mode';
+        $('themeToggle').setAttribute('aria-label', `Switch to ${light ? 'dark' : 'light'} theme`);
+        try { localStorage.setItem('tracelock-theme', theme); } catch (_) { }
+      }
+
+      function refreshCase() {
+        setText('heroCase', $('caseId').value || '—');
+        setText('heroEvidence', $('evidenceId').value || '—');
+        setText('custCase', $('caseId').value || '—');
+        setText('custEvd', $('evidenceId').value || '—');
+      }
+
+      function setStatus(kind, text) {
+        const icon = $('statusIcon');
+        icon.className = 'status-icon' + (kind === 'warn' ? ' warn' : kind === 'bad' ? ' bad' : kind === 'transit' ? ' transit' : '');
+        icon.textContent = kind === 'bad' ? '!' : kind === 'warn' ? '↗' : kind === 'transit' ? '⇄' : '✓';
+        setText('liveBadge', text);
+        if (kind === 'bad') {
+          $('alertMsg').textContent = text;
+          $('alertBar').classList.add('show');
+          if (pendingDispatch) pendingDispatch.tamperDuringTransit = true;
+        }
+      }
+
+      function setIntegrity(ok, message) {
+        $('chainBadge').textContent = ok ? 'Chain verified' : 'Integrity issue';
+        $('chainDetail').textContent = message;
+        $('chainIcon').textContent = ok ? '✓' : '!';
+        $('chainIcon').style.background = ok ? '#16382f' : '#492331';
+        $('chainIcon').style.color = ok ? 'var(--green)' : 'var(--red)';
+        $('chainHead').textContent = `Head · ${lastHash || GENESIS}`;
+      }
+
+      function setConnection(state, label) {
+        $('connDot').className = 'dot' + (state === 'online' ? ' online' : state === 'lost' ? ' lost' : '');
+        setText('bleStatus', label);
+      }
+
+      function updateLocation(lat, lng, source) {
+        currentLat = lat;
+        currentLng = lng;
+        locationSource = source;
+        [map, mapCust].forEach(m => {
+          if (m) {
+            m.setView([lat, lng], 15);
+            const marker = m === map ? mapMarker : mapCustMarker;
+            if (marker) marker.setLatLng([lat, lng]);
+          }
+        });
+        const label = `${source}: ${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+        setText('gpsText', label);
+        setText('gpsCust', label);
+      }
+
+      function initMaps() {
+        if (!window.L) return;
+        map = L.map('map', { scrollWheelZoom: false }).setView([currentLat, currentLng], 14);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap contributors', maxZoom: 19 }).addTo(map);
+        mapMarker = L.marker([currentLat, currentLng]).addTo(map).bindPopup('Evidence box location');
+
+        mapCust = L.map('mapCust', { scrollWheelZoom: false }).setView([currentLat, currentLng], 14);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap contributors', maxZoom: 19 }).addTo(mapCust);
+        mapCustMarker = L.marker([currentLat, currentLng]).addTo(mapCust).bindPopup('Handover location');
+      }
+
+      function initGeo() {
+        if (!navigator.geolocation) {
+          setText('gpsText', 'Browser geolocation unavailable · demo coordinates shown');
+          setText('gpsCust', 'Browser geolocation unavailable');
+          return;
+        }
+        navigator.geolocation.watchPosition(
+          pos => updateLocation(pos.coords.latitude, pos.coords.longitude, 'Browser GPS'),
+          () => {
+            setText('gpsText', 'Location permission unavailable · demo coordinates shown');
+            setText('gpsCust', 'Location permission unavailable');
+          },
+          { enableHighAccuracy: true, maximumAge: 15000, timeout: 12000 }
+        );
+      }
+
+      function switchTab(tab) {
+        const auth = tab === 'auth';
+        $('authView').hidden = !auth;
+        $('custView').hidden = auth;
+        $('tabAuth').classList.toggle('active', auth);
+        $('tabCust').classList.toggle('active', !auth);
+        refreshCase();
+        setTimeout(() => { map?.invalidateSize(); mapCust?.invalidateSize(); }, 60);
+      }
+
+      async function hmacVerify(raw, expected) {
+        if (!window.crypto?.subtle) throw new Error('Web Crypto requires HTTPS or localhost');
+        const enc = new TextEncoder();
+        const key = await crypto.subtle.importKey('raw', enc.encode(SECRET), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+        const sig = await crypto.subtle.sign('HMAC', key, enc.encode(raw));
+        const hex = Array.from(new Uint8Array(sig)).slice(0, 8).map(b => b.toString(16).padStart(2, '0')).join('');
+        return typeof expected === 'string' && hex.toLowerCase() === expected.toLowerCase();
+      }
+
+      function appendRow(seq, event, hash, valid, detail = '') {
+        const body = $('logBody');
+        if (rowCount === 0) body.replaceChildren();
+        rowCount++;
+        const tr = document.createElement('tr');
+        const values = [String(seq), new Date().toLocaleString(), event, hash || '—'];
+        for (const value of values) {
+          const td = document.createElement('td');
+          if (value === event) {
+            const b = document.createElement('span');
+            b.className = 'event';
+            b.textContent = value;
+            td.append(b);
+            if (detail) {
+              const small = document.createElement('span');
+              small.className = 'event-detail';
+              small.textContent = detail;
+              td.append(small);
+            }
+          } else if (value === (hash || '—')) {
+            const code = document.createElement('code');
+            code.textContent = value;
+            td.append(code);
+          } else {
+            td.textContent = value;
+          }
+          tr.append(td);
+        }
+        const td = document.createElement('td');
+        td.className = `result ${valid ? 'ok' : 'fail'}`;
+        td.textContent = valid ? '✓ Verified' : '✕ Unverified';
+        tr.append(td);
+        body.prepend(tr);
+        setText('eventCount', `${rowCount} event${rowCount === 1 ? '' : 's'}`);
+      }
+
+      function appendCustodyRow(action, route, statusText, ok = true) {
+        const body = $('custLogBody');
+        if (custRowCount === 0) body.replaceChildren();
+        custRowCount++;
+        const tr = document.createElement('tr');
+        const coords = `${currentLat.toFixed(4)}, ${currentLng.toFixed(4)}`;
+        [new Date().toLocaleTimeString(), action, route, coords].forEach(val => {
+          const td = document.createElement('td');
+          td.textContent = val;
+          tr.append(td);
+        });
+        const td = document.createElement('td');
+        td.className = `result ${ok ? 'ok' : 'fail'}`;
+        td.textContent = statusText;
+        tr.append(td);
+        body.prepend(tr);
+        setText('custLogCount', `${custRowCount} entry${custRowCount === 1 ? '' : 's'}`);
+      }
+
+      function updateStepper(stage) {
+        // stage: 2 = ready to dispatch, 3 = in transit, 4 = received
+        const steps = [$('step1'), $('step2'), $('step3'), $('step4')];
+        steps.forEach((el, idx) => {
+          const n = idx + 1;
+          el.classList.remove('active', 'done');
+          if (n < stage) el.classList.add('done');
+          else if (n === stage) el.classList.add('active');
+        });
+      }
+
+      function processPacket(pkt) {
+        const required = ['seq', 'evt', 'prev', 'hash'];
+        if (!pkt || typeof pkt !== 'object' || required.some(k => !(k in pkt)) || !Number.isFinite(Number(pkt.seq)) || typeof pkt.evt !== 'string' || typeof pkt.prev !== 'string' || typeof pkt.hash !== 'string') {
+          throw new Error('Packet is missing required protocol fields');
+        }
+        lastPingTime = Date.now();
+        lostReported = false;
+        setText('lastPing', new Date(lastPingTime).toLocaleTimeString());
+        $('alertBar').classList.remove('show');
+
+        if (Number.isFinite(Number(pkt.ldr))) {
+          const ldr = Math.max(0, Math.min(4095, Number(pkt.ldr)));
+          setText('ldrValue', String(pkt.ldr));
+          $('ldrBar').style.width = `${ldr / 4095 * 100}%`;
+        }
+        if (Number.isFinite(Number(pkt.g))) setText('gValue', `${Number(pkt.g).toFixed(2)} g`);
+        if (Number.isFinite(Number(pkt.ang))) setText('angValue', `${Number(pkt.ang).toFixed(1)} °`);
+        setText('lastEvent', pkt.evt);
+        setText('sensorTag', 'Live');
+
+        const seq = Number(pkt.seq);
+        const sequenceOk = lastHash === null ? true : (seq > lastSeq);
+        const prevOk = lastHash === null ? true : (pkt.prev.toLowerCase() === lastHash.toLowerCase());
+
+        return hmacVerify(`${pkt.seq}|${pkt.evt}|${pkt.prev}`, pkt.hash).then(sigOk => {
+          const valid = sigOk && prevOk && sequenceOk && !chainCompromised;
+          if (valid) {
+            verifiedCount++;
+            setText('verifiedCount', String(verifiedCount));
+            setIntegrity(true, 'Signature and chain link verified');
+          } else {
+            chainCompromised = true;
+            issueCount++;
+            setText('issueCount', String(issueCount));
+            setIntegrity(false, !sigOk ? 'HMAC signature mismatch' : !prevOk ? 'Previous hash does not match chain head' : !sequenceOk ? 'Sequence number did not advance' : 'Chain already compromised');
+            setStatus('bad', 'Integrity verification failed');
+          }
+          lastHash = pkt.hash;
+          lastSeq = seq;
+          $('chainHead').textContent = `Head · ${lastHash}`;
+
+          if (valid) {
+            if (pkt.evt === 'LID_OPEN' || pkt.evt === 'LIGHT_TAMPER') setStatus('bad', `Tamper event · ${pkt.evt}`);
+            else if (pkt.evt === 'FALL_DETECTED') setStatus('bad', `Impact detected · ${pkt.g ?? '—'} g`);
+            else if (pkt.evt === 'TILTED' || pkt.evt === 'UPSIDE_DOWN') setStatus('warn', `${pkt.evt} · ${pkt.ang ?? '—'}°`);
+            else if (pkt.evt === 'LEVEL_RESTORED' || pkt.evt === 'LID_CLOSED' || pkt.evt === 'ALIVE' || pkt.evt === 'ARMED') {
+              if (pendingDispatch) setStatus('transit', 'In transit · no active alert');
+              else setStatus('safe', armed ? 'Monitoring · no active alert' : 'Device connected');
+            }
+          }
+          const detail = `LDR ${pkt.ldr ?? '—'} · ${pkt.g ?? '—'} g · ${pkt.ang ?? '—'}°`;
+          appendRow(pkt.seq, pkt.evt, pkt.hash, valid, detail);
+        }).catch(err => {
+          issueCount++;
+          setText('issueCount', String(issueCount));
+          setIntegrity(false, err.message);
+          setStatus('bad', 'Unable to verify packet');
+          appendRow(pkt.seq, pkt.evt, pkt.hash, false, 'Verification unavailable');
+        });
+      }
+
+      function ensureWatchdog() {
+        if (watchdogTimer) return;
+        watchdogTimer = setInterval(() => {
+          if (armed && lastPingTime && Date.now() - lastPingTime > 25000 && !lostReported) {
+            lostReported = true;
+            setConnection('lost', 'Signal lost · no heartbeat');
+            setStatus('bad', 'Signal lost · heartbeat timeout');
+            appendRow('SYS', 'SIGNAL_LOST', '—', false, 'No heartbeat for more than 25 seconds');
+          }
+        }, 2000);
+      }
+
+      async function connectBLE() {
+        if (!navigator.bluetooth) {
+          alert('Web Bluetooth is unavailable in this browser. Use Google Chrome or Microsoft Edge over HTTPS or localhost.');
+          return;
+        }
+        const button = $('btnConnect');
+        button.disabled = true;
+        try {
+          const device = await navigator.bluetooth.requestDevice({
+            filters: [{ name: 'EVIDENCE-BOX-01' }],
+            optionalServices: [SERVICE_UUID]
+          });
+          device.addEventListener('gattserverdisconnected', () => {
+            setConnection('', 'Device disconnected');
+            button.disabled = false;
+            button.textContent = 'Reconnect device';
+          });
+          const server = await device.gatt.connect();
+          const service = await server.getPrimaryService(SERVICE_UUID);
+          const characteristic = await service.getCharacteristic(CHAR_UUID);
+          await characteristic.startNotifications();
+          lastHash = null;
+          lastSeq = null;
+          chainCompromised = false;
+
+          characteristic.addEventListener('characteristicvaluechanged', e => {
+            try {
+              const packetText = new TextDecoder().decode(e.target.value);
+              const pkt = JSON.parse(packetText);
+              processPacket(pkt);
+            } catch (err) {
+              issueCount++;
+              setText('issueCount', String(issueCount));
+              setIntegrity(false, `Packet error: ${err.message}`);
+              setStatus('bad', 'Invalid BLE packet');
+              appendRow('—', 'PACKET_ERROR', '—', false, err.message);
+            }
+          });
+
+          setConnection('online', `Connected · ${device.name || 'EVIDENCE-BOX-01'}`);
+          button.textContent = 'Connected';
+          ensureWatchdog();
+        } catch (err) {
+          if (err.name !== 'NotFoundError') alert(`BLE connection error: ${err.message}`);
+          button.disabled = false;
+          button.textContent = 'Connect device';
+        }
+      }
+
+      function startMonitoring() {
+        armed = true;
+        setText('monitorState', 'Active');
+        setStatus(lastPingTime ? 'safe' : 'warn', lastPingTime ? 'Monitoring · no active alert' : 'Monitoring · waiting for device');
+        if (!lastPingTime) setConnection('', 'Monitoring · awaiting heartbeat');
+        ensureWatchdog();
+      }
+
+      // --- COMPLETE SEND -> RECEIVE OTP WORKFLOW ---
+      function initiateDispatch() {
+        const role = $('roleSelect').value;
+        const name = $('officerName').value.trim();
+        if (!name) {
+          alert('Please enter the receiving officer name or badge ID.');
+          $('officerName').focus();
+          return;
+        }
+        const from = $('currentHolder').textContent;
+        const to = `${role} · ${name}`;
+        const note = $('dispatchNote').value.trim();
+        const otp = String(Math.floor(1000 + Math.random() * 9000));
+
+        pendingDispatch = { otp, from, to, role, note, dispatchedAt: new Date().toLocaleTimeString(), tamperDuringTransit: false };
+
+        // Update UI to In-Transit state
+        setText('otpDisplay', 'Share this 4-digit OTP with the receiver');
+        setText('otpCode', otp);
+        setText('nextHolder', to);
+        setText('pendingMeta', `Dispatched at ${pendingDispatch.dispatchedAt}${note ? ` · ${note}` : ''}`);
+        setText('custWorkflowBadge', 'In transit · awaiting OTP receipt');
+        $('custStatusIcon').className = 'status-icon transit';
+        $('custStatusIcon').textContent = '🚚';
+        setText('heroCustodyState', 'In Transit');
+        $('custodyTag').textContent = 'In Transit';
+        $('custodyTag').className = 'tag transit';
+        $('sendTag').textContent = 'Dispatched';
+        $('sendTag').className = 'tag transit';
+        $('receiveTag').textContent = 'Action Required';
+        $('receiveTag').className = 'tag warn';
+
+        $('dispatchBtn').disabled = true;
+        $('cancelDispatchBtn').disabled = false;
+        $('roleSelect').disabled = true;
+        $('officerName').disabled = true;
+        $('dispatchNote').disabled = true;
+        $('otpInput').disabled = false;
+        $('sealCheck').disabled = false;
+        $('acceptCustody').disabled = false;
+
+        $('transitBannerText').textContent = `Box in transit: ${from} → ${to}. Awaiting 4-digit OTP confirmation.`;
+        $('transitBanner').classList.add('show');
+        updateStepper(3);
+
+        appendRow('DISPATCH', 'CUSTODY_DISPATCHED', 'OTP-ISSUED', true, `${from} → ${to} @ ${currentLat.toFixed(5)}, ${currentLng.toFixed(5)}${note ? ` · ${note}` : ''}`);
+        appendCustodyRow('DISPATCHED', `${from} → ${to}`, 'In Transit', true);
+      }
+
+      function cancelDispatch() {
+        if (!pendingDispatch) return;
+        const cancelled = pendingDispatch;
+        pendingDispatch = null;
+        resetDispatchUI('Ready to dispatch');
+        appendRow('LOCAL', 'DISPATCH_CANCELLED', 'LOCAL-ONLY', true, `Transfer to ${cancelled.to} cancelled by ${cancelled.from}`);
+        appendCustodyRow('CANCELLED', `${cancelled.from} → ${cancelled.to}`, 'Cancelled', false);
+      }
+
+      function acceptCustody() {
+        if (!pendingDispatch) return;
+        const entered = $('otpInput').value.trim();
+        if (entered !== pendingDispatch.otp) {
+          alert('Invalid 4-digit OTP. Please verify the code with the releasing custodian.');
+          return;
+        }
+        if (!$('sealCheck').checked) {
+          alert('Please confirm that you have inspected the physical box and integrity status.');
+          return;
+        }
+
+        const { from, to, tamperDuringTransit } = pendingDispatch;
+        completedHandovers++;
+        setText('currentHolder', to);
+        setText('custHolder', to);
+        setText('custHeroHolder', to);
+        setText('handoverCount', `${completedHandovers} completed`);
+
+        const statusNote = tamperDuringTransit ? 'Received (Tamper Alert Logged)' : 'Received & Verified';
+        appendRow('RECEIVE', 'CUSTODY_RECEIVED', 'OTP-VERIFIED', !tamperDuringTransit, `${from} → ${to} @ ${currentLat.toFixed(5)}, ${currentLng.toFixed(5)} · ${locationSource}`);
+        appendCustodyRow('RECEIVED', `${from} → ${to}`, statusNote, !tamperDuringTransit);
+
+        pendingDispatch = null;
+        updateStepper(4);
+        resetDispatchUI('Custody transferred ✔');
+        setTimeout(() => {
+          if (!pendingDispatch) {
+            updateStepper(2);
+            setText('custWorkflowBadge', 'Ready for next dispatch');
+          }
+        }, 3000);
+      }
+
+      function resetDispatchUI(badgeText) {
+        setText('otpDisplay', 'Not issued yet');
+        setText('otpCode', '');
+        setText('nextHolder', 'No active dispatch');
+        setText('pendingMeta', 'Initiate a dispatch on the left to begin transfer');
+        setText('custWorkflowBadge', badgeText);
+        $('custStatusIcon').className = 'status-icon';
+        $('custStatusIcon').textContent = '⇄';
+        setText('heroCustodyState', 'Secured');
+        $('custodyTag').textContent = 'Secured';
+        $('custodyTag').className = 'tag live';
+        $('sendTag').textContent = 'Step 1';
+        $('sendTag').className = 'tag';
+        $('receiveTag').textContent = 'Waiting';
+        $('receiveTag').className = 'tag';
+
+        $('dispatchBtn').disabled = false;
+        $('cancelDispatchBtn').disabled = true;
+        $('roleSelect').disabled = false;
+        $('officerName').disabled = false;
+        $('officerName').value = '';
+        $('dispatchNote').disabled = false;
+        $('dispatchNote').value = '';
+        $('otpInput').value = '';
+        $('otpInput').disabled = true;
+        $('sealCheck').checked = false;
+        $('sealCheck').disabled = true;
+        $('acceptCustody').disabled = true;
+        $('transitBanner').classList.remove('show');
+      }
+
+      // Event bindings
+      $('btnConnect').addEventListener('click', connectBLE);
+      $('themeToggle').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'));
+      $('armBtn').addEventListener('click', startMonitoring);
+      $('reportBtn').addEventListener('click', () => window.print());
+      $('tabAuth').addEventListener('click', () => switchTab('auth'));
+      $('tabCust').addEventListener('click', () => switchTab('cust'));
+      $('jumpToReceive').addEventListener('click', () => switchTab('cust'));
+      $('caseId').addEventListener('input', refreshCase);
+      $('evidenceId').addEventListener('input', refreshCase);
+      $('dispatchBtn').addEventListener('click', initiateDispatch);
+      $('cancelDispatchBtn').addEventListener('click', cancelDispatch);
+      $('acceptCustody').addEventListener('click', acceptCustody);
+      $('simulateBtn').addEventListener('click', () => updateLocation(currentLat + 0.0025, currentLng + 0.0025, 'Simulated GPS'));
+      $('simulateBtnCust').addEventListener('click', () => updateLocation(currentLat + 0.0025, currentLng + 0.0025, 'Simulated GPS'));
+
+      let savedTheme = 'dark';
+      try { savedTheme = localStorage.getItem('tracelock-theme') || 'dark'; } catch (_) { }
+      setTheme(savedTheme);
+      initMaps();
+      initGeo();
+      refreshCase();
+    })();
+  </script>
 </body>
+
 </html>
